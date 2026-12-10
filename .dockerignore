@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.*
+local_data
+*.ipynb
+.ipynb_checkpoints
+__pycache__
+*.py[cod]
+.venv
+frontend/node_modules
+frontend/dist
