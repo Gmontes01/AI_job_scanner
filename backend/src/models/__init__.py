@@ -1,21 +1,35 @@
 from .application import (
     ApplicationStatus,
+    CompanySummary,
+    CompanySummaryUpdate,
     DashboardStats,
+    ImportedFileInfo,
     JobApplication,
     JobApplicationBase,
     JobApplicationCreate,
     JobApplicationUpdate,
     ParsedJobPosting,
     ParseJobRequest,
+    SemanticSearchHit,
+    SemanticStatus,
+    SemanticSyncResult,
 )
+from .embedding import JobEmbeddingDocument
 
 __all__ = [
     "ApplicationStatus",
+    "CompanySummary",
+    "CompanySummaryUpdate",
     "DashboardStats",
+    "ImportedFileInfo",
     "JobApplication",
     "JobApplicationBase",
     "JobApplicationCreate",
     "JobApplicationUpdate",
+    "JobEmbeddingDocument",
     "ParsedJobPosting",
     "ParseJobRequest",
+    "SemanticSearchHit",
+    "SemanticStatus",
+    "SemanticSyncResult",
 ]

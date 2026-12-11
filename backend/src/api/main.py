@@ -35,4 +35,7 @@ if settings.frontend_dist_dir.exists():
         candidate = settings.frontend_dist_dir / full_path
         if full_path and candidate.is_file():
             return FileResponse(candidate)
-        return FileResponse(settings.frontend_dist_dir / "index.html")
+        return FileResponse(
+            settings.frontend_dist_dir / "index.html",
+            headers={"Cache-Control": "no-cache"},
+        )

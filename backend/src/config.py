@@ -14,9 +14,17 @@ load_dotenv(REPO_ROOT / ".env")
 class Settings:
     runtime_mode: str
     csv_path: Path
+    import_dir: Path
+    semantic_db_path: Path
+    model_cache_dir: Path
     ai_enabled: bool
-    gemini_api_key: str | None
-    gemini_model: str
+    ai_provider: str
+    ai_model: str
+    ai_api_key: str | None
+    ai_base_url: str | None
+    embedding_provider: str
+    embedding_model: str
+    ollama_base_url: str
     frontend_dist_dir: Path
 
     @classmethod
@@ -40,17 +48,52 @@ class Settings:
 
         csv_path = data_dir / csv_filename
 
+        ai_provider = os.getenv("AI_PROVIDER", "gemini").strip().lower()
+        ai_model = (
+            os.getenv("AI_MODEL")
+            or os.getenv("GEMINI_MODEL")
+            or "gemini-4-hydrogen"
+        ).strip()
+        ai_api_key = os.getenv("AI_API_KEY") or os.getenv("GEMINI_API_KEY") or None
+        ai_base_url = os.getenv("AI_BASE_URL") or None
+
+        embedding_provider = os.getenv("EMBEDDING_PROVIDER", "fastembed").strip().lower()
+        embedding_model = os.getenv(
+            "EMBEDDING_MODEL", "mixedbread-ai/mxbai-embed-large-v1"
+        ).strip()
+        default_ollama_url = (
+            "http://host.docker.internal:11434"
+            if runtime_mode == "docker"
+            else "http://localhost:11434"
+        )
+        ollama_base_url = (
+            os.getenv("OLLAMA_BASE_URL", "").strip() or default_ollama_url
+        ).rstrip("/")
+        semantic_db_filename = (
+            os.getenv("SEMANTIC_DB_FILENAME", "applications_semantic.db").strip()
+            or "applications_semantic.db"
+        )
+
         dist_env = os.getenv("FRONTEND_DIST_DIR", "").strip()
         frontend_dist_dir = (
             Path(dist_env) if dist_env else (REPO_ROOT / "frontend" / "dist")
         )
 
+        resolved_csv = csv_path.resolve()
         return cls(
             runtime_mode=runtime_mode,
-            csv_path=csv_path.resolve(),
+            csv_path=resolved_csv,
+            import_dir=resolved_csv.parent / "_imported_job_search_data",
+            semantic_db_path=resolved_csv.parent / semantic_db_filename,
+            model_cache_dir=resolved_csv.parent / "_model_cache",
             ai_enabled=ai_enabled,
-            gemini_api_key=os.getenv("GEMINI_API_KEY") or None,
-            gemini_model=os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip(),
+            ai_provider=ai_provider,
+            ai_model=ai_model,
+            ai_api_key=ai_api_key,
+            ai_base_url=ai_base_url,
+            embedding_provider=embedding_provider,
+            embedding_model=embedding_model,
+            ollama_base_url=ollama_base_url,
             frontend_dist_dir=frontend_dist_dir,
         )
 

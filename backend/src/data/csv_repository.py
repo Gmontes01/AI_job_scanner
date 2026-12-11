@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import csv
 import os
-import shutil
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
@@ -55,16 +54,14 @@ class CsvJobRepository:
 
     def _write_rows(self, applications: list[JobApplication]) -> None:
         self.csv_path.parent.mkdir(parents=True, exist_ok=True)
-        if self.csv_path.exists():
-            backup_path = self.csv_path.with_suffix(self.csv_path.suffix + ".bak")
-            shutil.copy2(self.csv_path, backup_path)
-
         tmp_path = self.csv_path.with_suffix(self.csv_path.suffix + ".tmp")
         with tmp_path.open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
             writer.writeheader()
             for app in applications:
                 row = app.model_dump(mode="json")
+                if isinstance(row.get("location"), list):
+                    row["location"] = "; ".join(row["location"])
                 writer.writerow({col: row.get(col, "") for col in CSV_COLUMNS})
         os.replace(tmp_path, self.csv_path)
 

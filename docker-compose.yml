@@ -10,5 +10,8 @@ services:
     environment:
       APP_RUNTIME: docker
       CONTAINER_DATA_DIR: /data
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ${HOST_DATA_DIR:-./local_data}:/data

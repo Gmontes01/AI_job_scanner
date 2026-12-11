@@ -5,8 +5,8 @@ Local-first job application tracker with a 3-layer Python backend (FastAPI + Gem
 ## Architecture
 - `backend/src/models/` — Shared Pydantic schemas
 - `backend/src/config.py` — Resolves CSV storage path for local vs. Docker runs
-- `backend/src/data/` — Storage interface + thread-safe CSV repository (atomic writes & backups)
-- `backend/src/agent/` — Isolated Gemini (`google-genai`) job-posting extractor
+- `backend/src/data/` — Storage interface + thread-safe CSV repository (atomic writes)
+- `backend/src/agent/` — Provider-agnostic AI agents + pluggable model adapters (`agent/providers/`)
 - `backend/src/services/` — Coordinates agent, data, and dashboard metrics
 - `backend/src/api/` — FastAPI HTTP endpoints + static React serving
 - `frontend/` — React + Vite dashboard
